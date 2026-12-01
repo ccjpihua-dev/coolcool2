@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="nocturne">
+  <title>神奇物品抽籤器｜奇幻星光魔法陣</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne adapted to Royal Sapphire, Celestial Gold & Dreamy Starlight */
+      --background: #08122b;
+      --surface-container-low: #0c1b40;
+      --surface-container: #112452;
+      --surface-container-high: #17306b;
+
+      /* Text */
+      --on-surface: #f7f1e3;
+      --on-surface-variant: #b3c7eb;
+
+      /* Borders */
+      --outline: #4b6cb0;
+      --outline-variant: #25407a;
+
+      /* Accents */
+      --primary: #f2c14e;
+      --on-primary: #08122b;
+      --primary-container: #382c12;
+      --on-primary-container: #fde8a8;
+      --secondary: #7e9bd4;
+      --tertiary: #7ed8ff;
+      --error: #ff7e8b;
+      --on-error: #21070b;
+
+      /* Data series */
+      --data-1: #f2c14e;
+      --data-2: #7ed8ff;
+      --data-3: #5ee6ad;
+      --data-4: #ff9c75;
+      --data-context: #4b6cb0;
+
+      /* Semantic & Focus */
+      --positive: #5ee6ad;
+      --warning: #f5aa42;
+      --focus: #f2c14e;
+
+      /* Fonts (Non-Latin first) */
+      --font-headline: 'Noto Serif TC', 'Noto Sans TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Noto Sans TC', 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', 'Noto Sans TC', monospace;
+
+      /* Type Scale (Focused Tool) */
+      --display-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --reveal-title-size: clamp(2.35rem, 1.6rem + 3.4vw, 4.5rem);
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 1rem;
+      --rounded-xl: 1.5rem;
+      --rounded-full: 9999px;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Style Effects & Tokenized Glows */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 color-mix(in srgb, var(--on-surface) 10%, transparent);
+      --sky-tint: color-mix(in srgb, var(--tertiary) 14%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 40%, transparent);
+      --gold-tint: color-mix(in srgb, var(--primary) 16%, transparent);
+      --gold-border: color-mix(in srgb, var(--primary) 45%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 16%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 16%, transparent);
+      --ambient-backdrop:
+        radial-gradient(circle at 20% 18%, color-mix(in srgb, var(--tertiary) 16%, transparent), transparent 46%),
+        radial-gradient(circle at 82% 14%, color-mix(in srgb, var(--primary) 15%, transparent), transparent 42%),
+        radial-gradient(circle at 50% 88%, color-mix(in srgb, var(--surface-container-high) 70%, transparent), transparent 60%);
+      --portal-glow:
+        0 0 40px color-mix(in srgb, var(--tertiary) 18%, transparent),
+        0 0 80px color-mix(in srgb, var(--primary) 12%, transparent),
+        inset 0 0 36px color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --portal-glow-active:
+        0 0 56px color-mix(in srgb, var(--primary) 34%, transparent),
+        0 0 110px color-mix(in srgb, var(--tertiary) 28%, transparent),
+        inset 0 0 48px color-mix(in srgb, var(--primary) 22%, transparent);
+      --cta-shadow:
+        0 8px 24px color-mix(in srgb, var(--primary) 30%, transparent),
+        inset 0 1px 0 color-mix(in srgb, var(--on-surface) 45%, transparent);
+      --cta-shadow-hover:
+        0 12px 32px color-mix(in srgb, var(--primary) 44%, transparent),
+        inset 0 1px 0 color-mix(in srgb, var(--on-surface) 60%, transparent);
+      --text-gold-glow: 0 2px 24px color-mix(in srgb, var(--primary) 38%, transparent);
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      color: var(--on-surface);
+      background-color: var(--background);
+      background-image: var(--ambient-backdrop);
+      background-attachment: fixed;
+      position: relative;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    /* Background & Particle Canvases */
+    .bg-canvas, .fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .bg-canvas { z-index: 0; }
+    .fx-canvas { z-index: 40; }
+
+    /* Main Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding: var(--space-sm) var(--space-md);
+      background: color-mix(in srgb, var(--surface-container-low) 86%, transparent);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .brand-crest {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: var(--rounded);
+      background: var(--gold-tint);
+      border: 1px solid var(--gold-border);
+      color: var(--primary);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--on-surface);
+      text-shadow: var(--text-gold-glow);
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .icon-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+    .icon-btn:active:not(:disabled) { transform: scale(0.97); }
+    .icon-btn[aria-pressed="false"] {
+      color: var(--on-surface-variant);
+    }
+
+    /* Main Workspace Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+      flex: 1;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Left Primary Stage */
+    .stage-panel {
+      background: color-mix(in srgb, var(--surface-container) 90%, transparent);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-status-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--sky-tint);
+      border: 1px solid var(--sky-border);
+      color: var(--tertiary);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .status-pill.gold {
+      background: var(--gold-tint);
+      border-color: var(--gold-border);
+      color: var(--primary);
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Arcane Portal Arena */
+    .portal-arena {
+      position: relative;
+      width: min(100%, 500px);
+      min-height: clamp(290px, 40vh, 410px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: var(--space-xs) 0;
+    }
+
+    .magic-ring-svg {
+      position: absolute;
+      width: clamp(280px, 42vw, 410px);
+      height: clamp(280px, 42vw, 410px);
+      pointer-events: none;
+      opacity: 0.85;
+      transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .ring-outer {
+      transform-origin: center;
+      animation: spinSlow 28s linear infinite;
+    }
+    .ring-inner {
+      transform-origin: center;
+      animation: spinReverse 20s linear infinite;
+    }
+
+    .portal-arena.is-drawing .ring-outer {
+      animation: spinFast 0.9s linear infinite;
+    }
+    .portal-arena.is-drawing .ring-inner {
+      animation: spinReverseFast 0.65s linear infinite;
+    }
+    .portal-arena.is-revealed .magic-ring-svg {
+      opacity: 1;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes spinFast {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverseFast {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Central Reveal Card */
+    .reveal-card {
+      position: relative;
+      z-index: 2;
+      width: min(92%, 400px);
+      min-height: 230px;
+      padding: var(--space-lg) var(--space-md);
+      border-radius: var(--rounded-xl);
+      background: color-mix(in srgb, var(--background) 88%, var(--surface-container-high));
+      border: 2px solid var(--outline);
+      box-shadow: var(--portal-glow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-long) var(--ease-out),
+                  box-shadow var(--dur-long) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .portal-arena.is-drawing .reveal-card {
+      border-color: var(--tertiary);
+      box-shadow: var(--portal-glow-active);
+      transform: scale(0.98);
+    }
+
+    .portal-arena.is-revealed .reveal-card {
+      border-color: var(--primary);
+      box-shadow: var(--portal-glow-active);
+      animation: popReveal 520ms var(--ease-out) forwards;
+    }
+
+    @keyframes popReveal {
+      0% { transform: scale(0.84); opacity: 0.6; }
+      65% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .item-emblem {
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--rounded-full);
+      background: radial-gradient(circle, var(--gold-tint), var(--sky-tint));
+      border: 1px solid var(--gold-border);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .portal-arena.is-drawing .item-emblem {
+      animation: pulseOrb 320ms var(--ease-in-out) infinite alternate;
+    }
+
+    @keyframes pulseOrb {
+      from { transform: scale(0.94); }
+      to { transform: scale(1.06); }
+    }
+
+    .draw-tag {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      background: var(--sky-tint);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded-full);
+      padding: 2px var(--space-md);
+    }
+
+    .item-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--reveal-title-size);
+      font-weight: 900;
+      line-height: 1.12;
+      color: var(--on-surface);
+      text-shadow: var(--text-gold-glow);
+      word-break: keep-all;
+    }
+
+    .portal-arena.is-idle .item-title {
+      font-size: clamp(1.4rem, 1.1rem + 1.1vw, 2rem);
+      color: var(--on-surface-variant);
+      text-shadow: none;
+    }
+
+    .portal-arena.is-drawing .item-title {
+      font-size: clamp(2rem, 1.5rem + 2.2vw, 3.2rem);
+      color: var(--tertiary);
+    }
+
+    .portal-arena.is-revealed .item-title {
+      color: var(--primary);
+    }
+
+    .idle-hint {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Primary CTA Controls */
+    .stage-controls {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .draw-btn {
+      min-width: min(100%, 340px);
+      min-height: 64px;
+      padding: var(--space-md) var(--space-xl);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--on-primary-container);
+      background: linear-gradient(135deg, var(--primary), var(--warning));
+      color: var(--on-primary);
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      box-shadow: var(--cta-shadow);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  filter var(--dur-short) var(--ease-out);
+    }
+
+    .draw-btn:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: var(--cta-shadow-hover);
+      filter: brightness(1.06);
+    }
+
+    .draw-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .draw-btn:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
+    .shortcut-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .kbd-chip {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: var(--space-xs);
+      border: var(--hairline-strong);
+      background: var(--surface-container-low);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+    }
+
+    /* Right Side Rail: History & Treasure Vault */
+    .side-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .rail-panel {
+      background: color-mix(in srgb, var(--surface-container) 90%, transparent);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .panel-title svg {
+      color: var(--primary);
+    }
+
+    /* Mode Switcher */
+    .mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .mode-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-radius: calc(var(--rounded) - 2px);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Reset Button */
+    .reset-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .reset-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .reset-btn.is-armed {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .reset-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* History List */
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      max-height: 185px;
+      overflow-y: auto;
+      padding: var(--space-xs);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    .history-empty {
+      width: 100%;
+      margin: 0;
+      padding: var(--space-md) var(--space-sm);
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .history-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: var(--hairline);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .history-chip.is-latest {
+      background: var(--gold-tint);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .history-order {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+    }
+    .history-chip.is-latest .history-order {
+      color: var(--primary);
+    }
+
+    /* 14 Fixed Items Vault Grid */
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    @container (min-width: 390px) {
+      .vault-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @container (max-width: 280px) {
+      .vault-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .vault-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .vault-item-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      color: var(--tertiary);
+    }
+
+    .vault-item-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .vault-item.is-drawn {
+      opacity: 0.56;
+      background: var(--surface-container-low);
+      border-style: dashed;
+    }
+
+    .vault-item.is-drawn .vault-item-icon {
+      color: var(--positive);
+    }
+
+    .vault-item.is-current {
+      opacity: 1;
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--gold-tint);
+      color: var(--on-primary-container);
+    }
+
+    .vault-item.is-current .vault-item-icon {
+      color: var(--primary);
+    }
+
+    /* Inline feedback toast */
+    .inline-notice {
+      min-height: 1.25rem;
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      text-align: center;
+    }
+    .inline-notice.is-error { color: var(--error); }
+
+    /* Focus Rings (Accessibility) */
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Responsive Breakpoints for Projection, Canva Embed & Mobile */
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm);
+        gap: var(--space-sm);
+      }
+      .page-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+      .stage-panel {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .portal-arena {
+        min-height: 250px;
+      }
+      .draw-btn {
+        width: 100%;
+        min-height: 56px;
+      }
+    }
+
+    @media (max-height: 700px) and (min-width: 901px) {
+      .app-shell {
+        padding: var(--space-sm) var(--space-md);
+        gap: var(--space-sm);
+      }
+      .stage-panel {
+        padding: var(--space-md);
+        gap: var(--space-sm);
+      }
+      .portal-arena {
+        min-height: 240px;
+      }
+      .reveal-card {
+        min-height: 190px;
+        padding: var(--space-md);
+      }
+      .item-emblem {
+        width: 76px;
+        height: 76px;
+      }
+      .draw-btn {
+        min-height: 54px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-crest" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/>
+            <circle cx="19" cy="5" r="1.2" fill="currentColor" stroke="none"/>
+            <circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>神奇物品抽籤器</h1>
+          <p class="brand-subtitle">奇幻寶庫隨機召喚・國小四年級課堂互動專用</p>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" id="sound-toggle-btn" class="icon-btn" aria-pressed="true">
+          <span id="sound-icon" aria-hidden="true"></span>
+          <span id="sound-label">音效：開啟</span>
+        </button>
+        <button type="button" id="fullscreen-btn" class="icon-btn">
+          <span id="fs-icon" aria-hidden="true"></span>
+          <span id="fs-label">全螢幕投影</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-grid">
+      <section class="stage-panel" aria-label="魔法抽籤舞台">
+        <div class="stage-status-row">
+          <span class="status-pill gold" id="pool-count-pill">
+            <span>魔法寶庫</span>
+            <span class="mono-num" id="remaining-count">14 / 14</span>
+          </span>
+          <span class="status-pill" id="draw-round-pill">準備就緒</span>
+        </div>
+
+        <div class="portal-arena is-idle" id="portal-arena">
+          <svg class="magic-ring-svg" viewBox="0 0 320 320" aria-hidden="true">
+            <g class="ring-outer">
+              <circle cx="160" cy="160" r="150" fill="none" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <circle cx="160" cy="160" r="138" fill="none" stroke="var(--primary)" stroke-width="2" stroke-opacity="0.75"/>
+              <polygon points="160,14 286,232 34,232" fill="none" stroke="var(--tertiary)" stroke-width="1.2" stroke-opacity="0.45"/>
+              <polygon points="160,306 286,88 34,88" fill="none" stroke="var(--primary)" stroke-width="1.2" stroke-opacity="0.45"/>
+              <circle cx="160" cy="14" r="4" fill="var(--primary)"/>
+              <circle cx="286" cy="232" r="4" fill="var(--tertiary)"/>
+              <circle cx="34" cy="232" r="4" fill="var(--tertiary)"/>
+              <circle cx="160" cy="306" r="4" fill="var(--primary)"/>
+              <circle cx="286" cy="88" r="4" fill="var(--tertiary)"/>
+              <circle cx="34" cy="88" r="4" fill="var(--tertiary)"/>
+            </g>
+            <g class="ring-inner">
+              <circle cx="160" cy="160" r="108" fill="none" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="3 9" stroke-opacity="0.7"/>
+              <circle cx="160" cy="160" r="96" fill="none" stroke="var(--outline)" stroke-width="1"/>
+              <path d="M160 52 L164 62 L174 64 L164 68 L160 78 L156 68 L146 64 L156 62 Z" fill="var(--primary)"/>
+              <path d="M160 242 L164 252 L174 254 L164 258 L160 268 L156 258 L146 254 L156 252 Z" fill="var(--primary)"/>
+              <path d="M52 160 L62 156 L64 146 L68 156 L78 160 L68 164 L64 174 L62 164 Z" fill="var(--tertiary)"/>
+              <path d="M242 160 L252 156 L254 146 L258 156 L268 160 L258 164 L254 174 L252 164 Z" fill="var(--tertiary)"/>
+            </g>
+          </svg>
+
+          <div class="reveal-card" aria-live="polite">
+            <div class="item-emblem" id="stage-emblem" aria-hidden="true"></div>
+            <span class="draw-tag" id="stage-tag">奇幻寶庫待命中</span>
+            <h2 class="item-title" id="stage-title">點擊下方抽取神奇物品</h2>
+            <p class="idle-hint" id="stage-subtitle">共 14 件神奇物品已就位，準備好開啟星光魔法陣！</p>
+          </div>
+        </div>
+
+        <div class="stage-controls">
+          <button type="button" id="draw-btn" class="draw-btn">
+            <span aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 4V2"/>
+                <path d="M15 16v-2"/>
+                <path d="M8 9h2"/>
+                <path d="M20 9h2"/>
+                <path d="M17.8 11.8 19 13"/>
+                <path d="M15 9h0"/>
+                <path d="M17.8 6.2 19 5"/>
+                <path d="m3 21 9-9"/>
+                <path d="M12.2 6.2 11 5"/>
+              </svg>
+            </span>
+            <span id="draw-btn-label">開始抽取</span>
+          </button>
+          <div class="shortcut-hint">
+            <span>小提示：按鍵盤</span>
+            <span class="kbd-chip">Space</span>
+            <span>或</span>
+            <span class="kbd-chip">Enter</span>
+            <span>也能快速抽籤</span>
+          </div>
+          <div class="inline-notice" id="stage-notice" role="status"></div>
+        </div>
+      </section>
+
+      <aside class="side-rail" aria-label="抽取紀錄與物品清單">
+        <section class="rail-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+                <path d="M12 7v5l4 2"/>
+              </svg>
+              <span>已抽取紀錄</span>
+            </h2>
+            <button type="button" id="reset-btn" class="reset-btn" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                <path d="M21 3v5h-5"/>
+                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+                <path d="M8 16H3v5"/>
+              </svg>
+              <span id="reset-btn-label">重置紀錄</span>
+            </button>
+          </div>
+
+          <div class="mode-bar">
+            <span class="mode-label">抽籤模式</span>
+            <div class="segmented-group" role="group" aria-label="抽籤模式切換">
+              <button type="button" class="seg-btn" id="mode-unique-btn" aria-pressed="true">不重複</button>
+              <button type="button" class="seg-btn" id="mode-repeat-btn" aria-pressed="false">可重複</button>
+            </div>
+          </div>
+
+          <div class="history-list" id="history-list" aria-live="polite">
+            <p class="history-empty">尚未抽出任何物品，點擊「開始抽取」啟動第一抽！</p>
+          </div>
+        </section>
+
+        <section class="rail-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.3 6.7 19.1l1-5.8L3.5 9.2l5.9-.9L12 3z"/>
+              </svg>
+              <span>神奇物品一覽（14 件）</span>
+            </h2>
+          </div>
+          <div class="vault-grid" id="vault-grid"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    (function () {
+      'use strict';
+
+      /* Strict fixed pool of 14 magical items */
+      const MAGIC_ITEMS = [
+        { id: `wand`, name: `法杖` },
+        { id: `time_machine`, name: `時光機` },
+        { id: `memory_toast`, name: `記憶吐司` },
+        { id: `bamboo_copter`, name: `竹蜻蜓` },
+        { id: `translation_jelly`, name: `翻譯蒟蒻` },
+        { id: `rainbow_brush`, name: `七彩畫筆` },
+        { id: `treasure_map`, name: `寶藏地圖` },
+        { id: `magic_mirror`, name: `魔鏡` },
+        { id: `flying_broom`, name: `飛天掃帚` },
+        { id: `time_eraser`, name: `時光橡皮擦` },
+        { id: `auto_pen`, name: `自動寫字筆` },
+        { id: `talking_doll`, name: `會說話的玩偶` },
+        { id: `memory_pencil_case`, name: `記憶鉛筆盒` },
+        { id: `invisibility_cloak`, name: `隱形斗篷` }
+      ];
+
+      function getItemSvg(id, size) {
+        const s = size || 54;
+        const wrapStart = `<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">`;
+        const wrapEnd = `</svg>`;
+        const shapes = {
+          wand: `<path d="M8 40L29 19"/><path d="M32 8l2.2 5.4L40 15.5l-5.8 2.1L32 23l-2.2-5.4L24 15.5l5.8-2.1L32 8z" fill="var(--primary)" stroke="var(--primary)"/><path d="M18 11l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z" fill="var(--tertiary)" stroke="none"/><path d="M36 28l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z" fill="var(--tertiary)" stroke="none"/>`,
+          time_machine: `<path d="M13 8h22"/><path d="M13 40h22"/><path d="M16 8c0 9 8 11 8 16s-8 7-8 16"/><path d="M32 8c0 9-8 11-8 16s8 7 8 16"/><path d="M19 36h10l-5-6-5 6z" fill="var(--primary)" stroke="none"/><circle cx="24" cy="14" r="2.2" fill="var(--tertiary)" stroke="none"/><path d="M8 24a16 16 0 0 1 3-9.5" stroke="var(--tertiary)"/><path d="M40 24a16 16 0 0 1-3 9.5" stroke="var(--tertiary)"/>`,
+          memory_toast: `<path d="M12 19c-3 0-5-2.5-5-5.5C7 9.5 10.5 7 15 7h18c4.5 0 8 2.5 8 6.5 0 3-2 5.5-5 5.5v19a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V19z" fill="var(--gold-tint)"/><path d="M17 20h14"/><path d="M17 26h10"/><path d="M17 32h13"/><circle cx="33" cy="26" r="2" fill="var(--tertiary)" stroke="none"/>`,
+          bamboo_copter: `<path d="M24 14v24"/><path d="M20 38h8"/><ellipse cx="24" cy="13" rx="17" ry="4" fill="var(--gold-tint)"/><circle cx="24" cy="13" r="3" fill="var(--primary)" stroke="none"/><path d="M10 8c4-2 9-3 14-3" stroke="var(--tertiary)"/><path d="M38 18c-4 2-9 3-14 3" stroke="var(--tertiary)"/>`,
+          translation_jelly: `<path d="M24 7l15 11-6 21H15L9 18 24 7z" fill="var(--sky-tint)" stroke="var(--tertiary)"/><path d="M18 21h12"/><path d="M20 27h8"/><circle cx="24" cy="15" r="2" fill="var(--primary)" stroke="none"/><path d="M36 9l1.2 2.8L40 13l-2.8 1.2L36 17l-1.2-2.8L32 13l2.8-1.2L36 9z" fill="var(--primary)" stroke="none"/>`,
+          rainbow_brush: `<path d="M36 7l5 5-17 17-5-5L36 7z"/><path d="M19 24c-4 0-7 3-7 7 0 2-2 4-5 5 4 2 9 2 13-2 2-2 3-5 1-8l-2-2z" fill="var(--primary)"/><path d="M7 16c4-5 10-7 16-5" stroke="var(--tertiary)"/><path d="M10 11c5-4 11-5 16-3" stroke="var(--positive)"/>`,
+          treasure_map: `<path d="M9 11l10-3 10 3 10-3v28l-10 3-10-3-10 3V11z" fill="var(--gold-tint)"/><path d="M19 8v28" stroke-dasharray="3 3"/><path d="M29 11v28" stroke-dasharray="3 3"/><path d="M14 27c3-4 6-4 9-1s6 1 9-3" stroke="var(--tertiary)" stroke-dasharray="3 3"/><path d="M30 16l6 6M36 16l-6 6" stroke="var(--primary)" stroke-width="2.8"/>`,
+          magic_mirror: `<ellipse cx="24" cy="20" rx="12" ry="15" fill="var(--sky-tint)"/><ellipse cx="24" cy="20" rx="8.5" ry="11.5" stroke="var(--tertiary)"/><path d="M24 35v7"/><path d="M18 42h12"/><path d="M21 15l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5 1.5-3z" fill="var(--primary)" stroke="none"/>`,
+          flying_broom: `<path d="M39 9L19 29"/><path d="M19 29c-4-2-9 0-12 5 4 2 8 3 12 6 3-4 4-8 2-11z" fill="var(--gold-tint)"/><path d="M14 31l-4 5"/><path d="M17 34l-3 5"/><path d="M25 14h10" stroke="var(--tertiary)"/><path d="M29 19h8" stroke="var(--tertiary)"/>`,
+          time_eraser: `<path d="M15 29l14-14a4 4 0 0 1 5.6 0l3.4 3.4a4 4 0 0 1 0 5.6L24 38H15v-9z" fill="var(--sky-tint)"/><path d="M23 21l9 9"/><path d="M15 38h19" stroke="var(--primary)"/><path d="M11 16a12 12 0 0 1 12-9" stroke="var(--primary)"/><path d="M10 11v6h6" stroke="var(--primary)"/>`,
+          auto_pen: `<path d="M36 8c-7 1-14 7-18 16l-4 12 12-4c9-4 15-11 16-18l-6-6z" fill="var(--gold-tint)"/><path d="M14 36l11-11"/><path d="M8 41h16" stroke="var(--tertiary)" stroke-dasharray="3 3"/><circle cx="33" cy="15" r="2" fill="var(--primary)" stroke="none"/>`,
+          talking_doll: `<circle cx="15" cy="14" r="4"/><circle cx="33" cy="14" r="4"/><circle cx="24" cy="21" r="9" fill="var(--gold-tint)"/><circle cx="21" cy="20" r="1.4" fill="currentColor" stroke="none"/><circle cx="27" cy="20" r="1.4" fill="currentColor" stroke="none"/><path d="M21 24c1.5 1.5 4.5 1.5 6 0"/><path d="M15 39c0-5 4-8 9-8s9 3 9 8"/><path d="M36 16c2-1 4 0 4 2s-2 3-4 2" stroke="var(--tertiary)"/>`,
+          memory_pencil_case: `<rect x="8" y="18" width="32" height="19" rx="4" fill="var(--gold-tint)"/><path d="M8 24h32"/><path d="M15 18l3-8 4 8"/><path d="M28 18v-9h5v9" stroke="var(--tertiary)"/><path d="M24 29l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.4 1.2.5-2.6-1.9-1.8 2.6-.4L24 29z" fill="var(--primary)" stroke="none"/>`,
+          invisibility_cloak: `<path d="M24 7c-5 0-8 4-8 8l-7 23h30L32 15c0-4-3-8-8-8z" fill="var(--sky-tint)" stroke-dasharray="4 3"/><path d="M19 15c0-3 2.2-5 5-5s5 2 5 5"/><path d="M18 23l12-4" stroke="var(--primary)"/><circle cx="34" cy="12" r="2" fill="var(--primary)" stroke="none"/><circle cx="14" cy="14" r="1.5" fill="var(--tertiary)" stroke="none"/>`
+        };
+        return wrapStart + (shapes[id] || shapes.wand) + wrapEnd;
+      }
+
+      /* Application State */
+      const state = {
+        history: [],        /* array of item IDs in draw order */
+        allowRepeat: false,
+        soundEnabled: true,
+        currentItemId: null,
+        isDrawing: false,
+        resetArmed: false
+      };
+
+      let resetTimer = null;
+      let audioCtx = null;
+
+      /* DOM Refs */
+      const els = {
+        bgCanvas: document.getElementById('bg-canvas'),
+        fxCanvas: document.getElementById('fx-canvas'),
+        portalArena: document.getElementById('portal-arena'),
+        stageEmblem: document.getElementById('stage-emblem'),
+        stageTag: document.getElementById('stage-tag'),
+        stageTitle: document.getElementById('stage-title'),
+        stageSubtitle: document.getElementById('stage-subtitle'),
+        stageNotice: document.getElementById('stage-notice'),
+        drawBtn: document.getElementById('draw-btn'),
+        drawBtnLabel: document.getElementById('draw-btn-label'),
+        remainingCount: document.getElementById('remaining-count'),
+        drawRoundPill: document.getElementById('draw-round-pill'),
+        historyList: document.getElementById('history-list'),
+        vaultGrid: document.getElementById('vault-grid'),
+        resetBtn: document.getElementById('reset-btn'),
+        resetBtnLabel: document.getElementById('reset-btn-label'),
+        modeUniqueBtn: document.getElementById('mode-unique-btn'),
+        modeRepeatBtn: document.getElementById('mode-repeat-btn'),
+        soundToggleBtn: document.getElementById('sound-toggle-btn'),
+        soundIcon: document.getElementById('sound-icon'),
+        soundLabel: document.getElementById('sound-label'),
+        fullscreenBtn: document.getElementById('fullscreen-btn'),
+        fsIcon: document.getElementById('fs-icon'),
+        fsLabel: document.getElementById('fs-label')
+      };
+
+      function getTokenColor(name, fallback) {
+        const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return val || fallback;
+      }
+
+      /* Web Audio Sound Synthesizer */
+      function ensureAudio() {
+        if (!state.soundEnabled) return null;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      }
+
+      function playTickSound(stepRatio) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const baseFreq = 440 + stepRatio * 340;
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.18, now + 0.045);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      }
+
+      function playRevealFanfare() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        /* Bright magical major-9th celesta chord arpeggio: C5, E5, G5, B5, D6, G6 */
+        const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98];
+        notes.forEach(function (freq, idx) {
+          const t = now + idx * 0.065;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.14, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.72);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.75);
+        });
+      }
+
+      function playResetChime() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [659.25, 523.25, 783.99].forEach(function (freq, idx) {
+          const t = now + idx * 0.05;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.08, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.26);
+        });
+      }
+
+      /* Background Twinkling Starfield Canvas */
+      const stars = [];
+      let bgAnimId = null;
+
+      function initStarfield() {
+        const canvas = els.bgCanvas;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          stars.length = 0;
+          const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 18000));
+          for (let i = 0; i < count; i++) {
+            stars.push({
+              x: Math.random() * canvas.width,
+              y: Math.random() * canvas.height,
+              r: Math.random() * 1.8 + 0.6,
+              phase: Math.random() * Math.PI * 2,
+              speed: 0.012 + Math.random() * 0.02,
+              gold: Math.random() > 0.55
+            });
+          }
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const goldColor = getTokenColor('--primary', '#f2c14e');
+        const skyColor = getTokenColor('--tertiary', '#7ed8ff');
+
+        function drawStars() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let i = 0; i < stars.length; i++) {
+            const st = stars[i];
+            if (!reducedMotion) st.phase += st.speed;
+            const alpha = 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(st.phase));
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = st.gold ? goldColor : skyColor;
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          if (!reducedMotion) {
+            bgAnimId = requestAnimationFrame(drawStars);
+          }
+        }
+
+        if (bgAnimId) cancelAnimationFrame(bgAnimId);
+        drawStars();
+      }
+
+      /* Celebration Particles Canvas */
+      const particles = [];
+      let fxAnimId = null;
+
+      function spawnCelebrationParticles() {
+        const canvas = els.fxCanvas;
+        if (!canvas) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let originX = canvas.width * 0.38;
+        let originY = canvas.height * 0.48;
+        if (els.portalArena) {
+          const rect = els.portalArena.getBoundingClientRect();
+          originX = rect.left + rect.width / 2;
+          originY = rect.top + rect.height / 2;
+        }
+
+        const palette = [
+          getTokenColor('--primary', '#f2c14e'),
+          getTokenColor('--tertiary', '#7ed8ff'),
+          getTokenColor('--on-surface', '#f7f1e3'),
+          getTokenColor('--positive', '#5ee6ad')
+        ];
+
+        for (let i = 0; i < 68; i++) {
+          const angle = (Math.PI * 2 * i) / 68 + (Math.random() - 0.5) * 0.25;
+          const speed = 3.2 + Math.random() * 8.5;
+          particles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.2,
+            size: 3 + Math.random() * 5,
+            color: palette[i % palette.length],
+            life: 1,
+            decay: 0.012 + Math.random() * 0.012,
+            star: i % 3 === 0,
+            rot: Math.random() * Math.PI
+          });
+        }
+
+        function tickFx() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.14;
+            p.vx *= 0.985;
+            p.life -= p.decay;
+            p.rot += 0.08;
+
+            if (p.life <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.fillStyle = p.color;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+
+            if (p.star) {
+              ctx.beginPath();
+              for (let k = 0; k < 4; k++) {
+                const a = (k * Math.PI) / 2;
+                ctx.lineTo(Math.cos(a) * p.size * 1.4, Math.sin(a) * p.size * 1.4);
+                ctx.lineTo(Math.cos(a + Math.PI / 4) * p.size * 0.45, Math.sin(a + Math.PI / 4) * p.size * 0.45);
+              }
+              ctx.closePath();
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          if (particles.length > 0) {
+            fxAnimId = requestAnimationFrame(tickFx);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            fxAnimId = null;
+          }
+        }
+
+        if (!fxAnimId) {
+          fxAnimId = requestAnimationFrame(tickFx);
+        }
+      }
+
+      /* Pool Helpers */
+      function getRemainingItems() {
+        if (state.allowRepeat) return MAGIC_ITEMS.slice();
+        const drawnSet = new Set(state.history);
+        return MAGIC_ITEMS.filter(function (item) {
+          return !drawnSet.has(item.id);
+        });
+      }
+
+      function findItemById(id) {
+        for (let i = 0; i < MAGIC_ITEMS.length; i++) {
+          if (MAGIC_ITEMS[i].id === id) return MAGIC_ITEMS[i];
+        }
+        return null;
+      }
+
+      function getItemIndex(id) {
+        for (let i = 0; i < MAGIC_ITEMS.length; i++) {
+          if (MAGIC_ITEMS[i].id === id) return i + 1;
+        }
+        return 0;
+      }
+
+      /* Persistence */
+      async function saveState() {
+        if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+        try {
+          await window.notebookAppApi.setAppState({
+            history: state.history.slice(),
+            allowRepeat: Boolean(state.allowRepeat),
+            soundEnabled: Boolean(state.soundEnabled),
+            currentItemId: state.currentItemId
+          });
+        } catch (err) {
+          /* Non-fatal if standalone */
+        }
+      }
+
+      /* UI Rendering */
+      function renderToolbarIcons() {
+        if (els.soundIcon) {
+          els.soundIcon.innerHTML = state.soundEnabled
+            ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`
+            : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>`;
+        }
+        if (els.soundLabel) {
+          els.soundLabel.textContent = state.soundEnabled ? `音效：開啟` : `音效：靜音`;
+        }
+        if (els.soundToggleBtn) {
+          els.soundToggleBtn.setAttribute('aria-pressed', state.soundEnabled ? 'true' : 'false');
+        }
+
+        const isFs = Boolean(document.fullscreenElement);
+        if (els.fsIcon) {
+          els.fsIcon.innerHTML = isFs
+            ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>`
+            : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>`;
+        }
+        if (els.fsLabel) {
+          els.fsLabel.textContent = isFs ? `退出全螢幕` : `全螢幕投影`;
+        }
+      }
+
+      function renderStage() {
+        const remaining = getRemainingItems();
+        if (els.remainingCount) {
+          els.remainingCount.textContent = state.allowRepeat
+            ? `14 / 14（無限輪抽）`
+            : `${remaining.length} / ${MAGIC_ITEMS.length}`;
+        }
+
+        if (els.drawRoundPill) {
+          if (state.isDrawing) {
+            els.drawRoundPill.textContent = `魔法陣運轉中…`;
+          } else if (state.history.length === 0) {
+            els.drawRoundPill.textContent = `準備就緒`;
+          } else if (!state.allowRepeat && remaining.length === 0) {
+            els.drawRoundPill.textContent = `14 件已全數抽出`;
+          } else {
+            els.drawRoundPill.textContent = `累計第 ${state.history.length} 抽`;
+          }
+        }
+
+        if (!state.isDrawing) {
+          const item = findItemById(state.currentItemId);
+          if (item) {
+            if (els.portalArena) {
+              els.portalArena.classList.remove('is-idle', 'is-drawing');
+              els.portalArena.classList.add('is-revealed');
+            }
+            if (els.stageEmblem) els.stageEmblem.innerHTML = getItemSvg(item.id, 58);
+            if (els.stageTag) {
+              const num = String(getItemIndex(item.id)).padStart(2, '0');
+              els.stageTag.textContent = `第 ${state.history.length} 抽・神奇物品 #${num}`;
+            }
+            if (els.stageTitle) els.stageTitle.textContent = item.name;
+            if (els.stageSubtitle) {
+              els.stageSubtitle.textContent = (!state.allowRepeat && remaining.length === 0)
+                ? `全部 14 件神奇物品都已登場完畢！`
+                : `魔法召喚完成！`;
+            }
+          } else {
+            if (els.portalArena) {
+              els.portalArena.classList.remove('is-drawing', 'is-revealed');
+              els.portalArena.classList.add('is-idle');
+            }
+            if (els.stageEmblem) {
+              els.stageEmblem.innerHTML = `<svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l4.5 11.2L40 21.5l-11.5 4.3L24 37l-4.5-11.2L8 21.5l11.5-4.3L24 6z" fill="var(--gold-tint)"/><circle cx="37" cy="11" r="2.2" fill="var(--tertiary)" stroke="none"/><circle cx="11" cy="35" r="1.8" fill="var(--primary)" stroke="none"/></svg>`;
+            }
+            if (els.stageTag) els.stageTag.textContent = `奇幻寶庫待命中`;
+            if (els.stageTitle) els.stageTitle.textContent = `點擊下方抽取神奇物品`;
+            if (els.stageSubtitle) els.stageSubtitle.textContent = `共 14 件神奇物品已就位，準備好開啟星光魔法陣！`;
+          }
+        }
+
+        if (els.drawBtn && els.drawBtnLabel) {
+          els.drawBtn.disabled = state.isDrawing;
+          if (state.isDrawing) {
+            els.drawBtnLabel.textContent = `魔法召喚中…`;
+          } else if (!state.allowRepeat && remaining.length === 0) {
+            els.drawBtnLabel.textContent = `重新洗牌・再抽一輪`;
+          } else if (state.history.length > 0) {
+            els.drawBtnLabel.textContent = `再抽一次`;
+          } else {
+            els.drawBtnLabel.textContent = `開始抽取`;
+          }
+        }
+      }
+
+      function renderHistory() {
+        if (!els.historyList) return;
+        if (state.history.length === 0) {
+          els.historyList.innerHTML = `<p class="history-empty">尚未抽出任何物品，點擊「開始抽取」啟動第一抽！</p>`;
+        } else {
+          const chips = [];
+          for (let i = state.history.length - 1; i >= 0; i--) {
+            const item = findItemById(state.history[i]);
+            if (!item) continue;
+            const isLatest = i === state.history.length - 1;
+            chips.push(
+              `<span class="history-chip ${isLatest ? 'is-latest' : ''}">` +
+              `<span class="history-order">#${i + 1}</span>` +
+              `<span>${item.name}</span>` +
+              `</span>`
+            );
+          }
+          els.historyList.innerHTML = chips.join('');
+        }
+
+        if (els.resetBtn) {
+          els.resetBtn.disabled = state.isDrawing || state.history.length === 0;
+        }
+      }
+
+      function renderVaultGrid() {
+        if (!els.vaultGrid) return;
+        const drawnSet = new Set(state.history);
+        const cards = MAGIC_ITEMS.map(function (item) {
+          const isDrawn = !state.allowRepeat && drawnSet.has(item.id);
+          const isCurrent = item.id === state.currentItemId && !state.isDrawing;
+          const classes = ['vault-item'];
+          if (isDrawn) classes.push('is-drawn');
+          if (isCurrent) classes.push('is-current');
+          return (
+            `<div class="${classes.join(' ')}">` +
+            `<span class="vault-item-icon" aria-hidden="true">${getItemSvg(item.id, 20)}</span>` +
+            `<span class="vault-item-name">${item.name}</span>` +
+            `</div>`
+          );
+        });
+        els.vaultGrid.innerHTML = cards.join('');
+      }
+
+      function renderModeButtons() {
+        if (els.modeUniqueBtn) {
+          els.modeUniqueBtn.setAttribute('aria-pressed', !state.allowRepeat ? 'true' : 'false');
+        }
+        if (els.modeRepeatBtn) {
+          els.modeRepeatBtn.setAttribute('aria-pressed', state.allowRepeat ? 'true' : 'false');
+        }
+      }
+
+      function renderAll() {
+        renderToolbarIcons();
+        renderModeButtons();
+        renderStage();
+        renderHistory();
+        renderVaultGrid();
+      }
+
+      /* Draw Ritual Animation */
+      function startDraw() {
+        if (state.isDrawing) return;
+
+        clearResetArmed();
+        if (els.stageNotice) els.stageNotice.textContent = ``;
+
+        let pool = getRemainingItems();
+        /* If all 14 drawn in unique mode, one-click button resets and immediately starts fresh draw */
+        if (!state.allowRepeat && pool.length === 0) {
+          state.history = [];
+          state.currentItemId = null;
+          pool = MAGIC_ITEMS.slice();
+        }
+
+        const winner = pool[Math.floor(Math.random() * pool.length)];
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (reducedMotion) {
+          finishDraw(winner);
+          return;
+        }
+
+        state.isDrawing = true;
+        renderStage();
+        renderHistory();
+        renderVaultGrid();
+
+        if (els.portalArena) {
+          els.portalArena.classList.remove('is-idle', 'is-revealed');
+          els.portalArena.classList.add('is-drawing');
+        }
+
+        const totalSteps = 16;
+        let step = 0;
+
+        function nextStep() {
+          if (step < totalSteps) {
+            const previewPool = pool.length > 1 ? pool : MAGIC_ITEMS;
+            const randomPreview = previewPool[Math.floor(Math.random() * previewPool.length)];
+            if (els.stageEmblem) els.stageEmblem.innerHTML = getItemSvg(randomPreview.id, 56);
+            if (els.stageTitle) els.stageTitle.textContent = randomPreview.name;
+            if (els.stageTag) els.stageTag.textContent = `星光召喚中…`;
+            if (els.stageSubtitle) els.stageSubtitle.textContent = `神奇寶物即將現身`;
+
+            playTickSound(step / totalSteps);
+            step += 1;
+
+            /* Ease-out cadence: fast spins at first, dramatic slow-down at the end */
+            const progress = step / totalSteps;
+            const delay = 55 + Math.pow(progress, 2.3) * 210;
+            setTimeout(nextStep, delay);
+          } else {
+            finishDraw(winner);
+          }
+        }
+
+        nextStep();
+      }
+
+      function finishDraw(winner) {
+        state.isDrawing = false;
+        state.currentItemId = winner.id;
+        state.history.push(winner.id);
+
+        if (els.portalArena) {
+          els.portalArena.classList.remove('is-drawing', 'is-idle');
+          void els.portalArena.offsetWidth;
+          els.portalArena.classList.add('is-revealed');
+        }
+
+        renderAll();
+        playRevealFanfare();
+        spawnCelebrationParticles();
+        saveState();
+      }
+
+      /* Two-step inline reset confirmation (sandbox safe, no confirm()) */
+      function clearResetArmed() {
+        state.resetArmed = false;
+        if (resetTimer) {
+          clearTimeout(resetTimer);
+          resetTimer = null;
+        }
+        if (els.resetBtn) els.resetBtn.classList.remove('is-armed');
+        if (els.resetBtnLabel) els.resetBtnLabel.textContent = `重置紀錄`;
+      }
+
+      function handleResetClick() {
+        if (state.isDrawing || state.history.length === 0) return;
+        if (!state.resetArmed) {
+          state.resetArmed = true;
+          if (els.resetBtn) els.resetBtn.classList.add('is-armed');
+          if (els.resetBtnLabel) els.resetBtnLabel.textContent = `確定重置？再按一次`;
+          resetTimer = setTimeout(clearResetArmed, 3000);
+          return;
+        }
+
+        clearResetArmed();
+        state.history = [];
+        state.currentItemId = null;
+        if (els.stageNotice) els.stageNotice.textContent = `已重置神奇寶庫，14 件物品重新就位！`;
+        playResetChime();
+        renderAll();
+        saveState();
+      }
+
+      function setMode(allowRepeat) {
+        if (state.isDrawing) return;
+        if (state.allowRepeat === allowRepeat) return;
+        state.allowRepeat = allowRepeat;
+        if (els.stageNotice) {
+          els.stageNotice.textContent = allowRepeat
+            ? `已切換為「可重複抽取」模式`
+            : `已切換為「不重複抽取」模式`;
+        }
+        renderAll();
+        saveState();
+      }
+
+      function toggleSound() {
+        state.soundEnabled = !state.soundEnabled;
+        if (state.soundEnabled) playTickSound(0.6);
+        renderToolbarIcons();
+        saveState();
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          const target = document.documentElement;
+          if (target.requestFullscreen) {
+            target.requestFullscreen().catch(function () {
+              if (els.stageNotice) {
+                els.stageNotice.textContent = `此嵌入視窗不支援全螢幕切換，可直接使用簡報全螢幕播放。`;
+              }
+            });
+          }
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+      }
+
+      /* Bind Events */
+      function bindEvents() {
+        if (els.drawBtn) els.drawBtn.addEventListener('click', startDraw);
+        if (els.resetBtn) els.resetBtn.addEventListener('click', handleResetClick);
+        if (els.modeUniqueBtn) {
+          els.modeUniqueBtn.addEventListener('click', function () { setMode(false); });
+        }
+        if (els.modeRepeatBtn) {
+          els.modeRepeatBtn.addEventListener('click', function () { setMode(true); });
+        }
+        if (els.soundToggleBtn) els.soundToggleBtn.addEventListener('click', toggleSound);
+        if (els.fullscreenBtn) els.fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+        document.addEventListener('fullscreenchange', renderToolbarIcons);
+
+        document.addEventListener('keydown', function (ev) {
+          if (ev.code === 'Space' || ev.code === 'Enter') {
+            const activeTag = document.activeElement ? document.activeElement.tagName : '';
+            if (activeTag === 'BUTTON' && document.activeElement !== els.drawBtn) {
+              return;
+            }
+            ev.preventDefault();
+            startDraw();
+          }
+        });
+      }
+
+      /* App Initialization & State Restore */
+      async function init() {
+        initStarfield();
+        bindEvents();
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          try {
+            const saved = await window.notebookAppApi.getAppState();
+            if (saved && typeof saved === 'object') {
+              const validIds = new Set(MAGIC_ITEMS.map(function (i) { return i.id; }));
+              if (Array.isArray(saved.history)) {
+                state.history = saved.history.filter(function (id) { return validIds.has(id); });
+              }
+              if (typeof saved.allowRepeat === 'boolean') {
+                state.allowRepeat = saved.allowRepeat;
+              }
+              if (typeof saved.soundEnabled === 'boolean') {
+                state.soundEnabled = saved.soundEnabled;
+              }
+              if (typeof saved.currentItemId === 'string' && validIds.has(saved.currentItemId)) {
+                state.currentItemId = saved.currentItemId;
+              } else if (state.history.length > 0) {
+                state.currentItemId = state.history[state.history.length - 1];
+              }
+            }
+          } catch (err) {
+            /* Use default empty state */
+          }
+        }
+
+        renderAll();
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
